@@ -1,0 +1,72 @@
+
+    <nav>
+        <h2 class="logo">JobBridge</h2>
+        <div class="nav-links">
+        <a routerLink="/accuille">Home</a>
+        <a routerLink="#connexion" >Connexion</a>
+        <a routerLink="/recherche" >Recherche d'emplois</a>
+        <a routerLink="/postule" routerLinkActive="active">Publier une offre</a>
+        <a routerLink="/notification" >Notification</a>
+    </div>
+    <div class="search">
+<input type="search" class="srch" name="" placeholder="Taper pour rechercher">
+<button class="btn">Rechercher</button>
+    </div>
+</nav>
+<div class="container">
+    <h1>Publier une Offre d'Emploi</h1>
+    <form id="job-form">
+        <div class="mb-3">
+          <label for="job-title" class="form-label">Titre du Poste</label>
+          <input type="text" [(ngModel)]="title" name="title" (blur)="suggestSkills()" id="job-title" class="form-control" placeholder="Ex : Développeur Web" required>
+        </div>
+        
+        <div class="mb-3">
+          <label for="company-name" class="form-label">Nom de l'Entreprise</label>
+          <input type="text" id="company-name" [(ngModel)]="company" name="company" class="form-control" placeholder="Ex : TechCorp" required>
+        </div>
+      
+        <div class="mb-3">
+          <label for="location" class="form-label">Localisation</label>
+          <input type="text" id="location" [(ngModel)]="location" name="location" class="form-control" placeholder="Ex : Tunis, Bizerte" required>
+        </div>
+      
+        <div class="mb-3">
+          <label for="email" class="form-label">Adresse email</label>
+          <input type="email" [(ngModel)]="email" name="email" class="form-control" id="email" placeholder="votre.email@example.com" required>
+        </div>
+      
+        <div class="mb-3">
+          <label for="phone" class="form-label">Numéro de téléphone</label>
+          <input type="tel" [(ngModel)]="phone" name="phone" class="form-control" id="phone" placeholder="Votre numéro de téléphone" required>
+        </div>
+      
+        <div class="mb-3">
+          <label for="contract-type" class="form-label">Type de Contrat</label>
+          <select id="contract-type" class="form-select" [(ngModel)]="contract" name="contract" required>
+            <option value="">Sélectionnez</option>
+            <option value="CDI">CDI</option>
+            <option value="CDD">CDD</option>
+            <option value="Freelance">Freelance</option>
+            <option value="Stage">Stage</option>
+          </select>
+        </div>
+      
+        <div class="mb-3">
+          <label for="description" class="form-label">Description de l'Offre</label>
+          <textarea id="description" [(ngModel)]="description" class="form-control" rows="5" placeholder="Décrivez les missions principales..." required></textarea>
+        </div>
+      
+        <div class="mb-3">
+          <label for="skills" class="form-label">Compétences Requises</label>
+          <input type="text" id="skills" name="skills" class="form-control" [(ngModel)]="skills" placeholder="Ex : Java, SQL, Communication" required>
+        </div>
+      
+        <div class="mb-3 text-center">
+          <button type="button" class="btn btn-secondary" (click)="shareJob()">Partager</button>
+        </div>
+      </form>      
+</div>
+<footer>
+    &copy; 2025 Plateforme de Recrutement - Tous droits réservés.
+</footer>

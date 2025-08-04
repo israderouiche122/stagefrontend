@@ -1,0 +1,130 @@
+
+    <div class="main">
+    <header>
+        <h1>Bienvenue sur la Plateforme JobBridge</h1>
+    </header>
+
+    <nav>
+        <h2 class="logo">JobBridge</h2>
+        <div class="nav-links">
+        <a routerLink="/accuille">Home</a>
+        <a href="#connexion" >Connexion</a>
+        <a routerLink="/recherche" >Recherche d'emplois</a>
+        <a routerLink="/postule" routerLinkActive="active">Publier une offre</a>
+        <a routerLink="/notification" >Notification</a>
+        
+    </div>
+    <div class="search">
+<input type="search" class="srch" name="" placeholder="Taper pour rechercher">
+<button class="btn">Rechercher</button>
+    </div>
+</nav>
+<div class="content">
+<section class="opportunities">
+    <h2>Opportunités actuelles</h2>
+    <ul id="opportunity-list">
+        <li>Développeur Full Stack</li>
+        <li>Responsable Marketing</li>
+        <li>Chef de Projet</li>
+        <li>Analyste de Données</li>
+    </ul>
+    <p><a href="recherche.html" target="_self">Consultez toutes nos offres d'emploi</a></p>
+</section>
+
+<section class="why-join">
+    <h2>Pourquoi nous rejoindre ?</h2>
+    <ul>
+        <li><strong>Innovation:</strong> Nous encourageons la créativité et l'innovation.</li>
+        <li><strong>Équipe dynamique:</strong> Travaillez avec des professionnels passionnés et ambitieux.</li>
+        <li><strong>Évolution de carrière:</strong> Nous investissons dans votre développement personnel et professionnel.</li>
+        <li><strong>Culture d'entreprise:</strong> Une culture inclusive et collaborative.</li>
+    </ul>
+</section>
+
+<section class="process">
+    <h2>Notre processus de recrutement</h2>
+    <ul>
+        <li><strong>Postuler:</strong> Soumettez votre candidature en ligne.</li>
+        <li><strong>Entretien téléphonique:</strong> Une première prise de contact pour en savoir plus sur vous.</li>
+        <li><strong>Entretien en personne:</strong> Rencontrez notre équipe et découvrez notre culture.</li>
+        <li><strong>Offre d'emploi:</strong> Si tout se passe bien, nous serions ravis de vous accueillir !</li>
+    </ul>
+    <p><a href="#">Postulez maintenant</a></p>
+</section>
+<section class="contact">
+    <h2>Contact</h2>
+    <p>Pour toute question, n'hésitez pas à nous contacter :</p>
+    <p>📧 <a href="mailto:contact&#64;entreprise.com">contact&#64;entreprise.com</a></p>
+    <p>📞 +216 72 580 320</p>
+</section></div>
+    <div class="container">
+        <h1>Optimisez votre recrutement</h1>
+        <p>Connectez les recruteurs et les candidats facilement et efficacement.</p>
+
+        <div class="features">
+            <div class="feature">
+                <h3>Inscription</h3>
+                <p>Créez un compte pour accéder à toutes les fonctionnalités.</p>
+                <a  routerLink="/inscription">S'inscrire</a>
+            </div>
+
+            <div class="feature">
+                <h3>Connexion</h3>
+                <p>Connectez-vous pour publier ou postuler à des offres.</p>
+                <a href="#connexion" >Se connecter</a>
+            </div>
+
+            <div class="feature">
+                <h3>Recherche d'emplois</h3>
+                <p>Trouvez rapidement des offres qui correspondent à vos compétences.</p>
+                <a  routerLink="/recherche" >Rechercher</a>
+            </div>
+
+            <div class="feature">
+                <h3>Publier une offre</h3>
+                <p>Publiez des offres pour trouver les meilleurs candidats.</p>
+                <a  routerLink="/postule">Publier</a>
+            </div>
+        </div>
+        <div class="form"  class="form container bg-dark text-white p-4 rounded" id="connexion">
+            <h2>Inscription</h2>
+            <form  method="POST" #loginForm="ngForm" id="connexion" (ngSubmit)="onLoginSubmit()">
+            <input type="email" name="email" [(ngModel)]="email" placeholder="Entrer votre E-mail">
+            <input type="password" [(ngModel)]="password" name="password" placeholder="Entrer votre mot de passe">
+            <button type="submit" class="btn" >Se connecter</button></form>
+            <p class="link">Vous n'aves pas de compte?<br>
+            <a  routerLink="/inscription" >inscrivez-vous ici</a>
+            <p class="liw">Connectez-vous avec</p>
+            <div class="icon">
+                <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+                  <i class="fa fa-facebook"></i>
+                </a>
+                <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+                  <i class="fa fa-instagram"></i>
+                </a>
+                <a href="https://www.twitter.com" target="_blank" aria-label="Twitter">
+                  <i class="fa fa-twitter"></i>
+                </a>
+                <a href="https://www.google.com" target="_blank" aria-label="Google">
+                  <i class="fa fa-google"></i>
+                </a>
+              </div>              
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Plateforme de Recrutement. Tous droits réservés.
+    </footer>
+     <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const newJob = JSON.parse(localStorage.getItem('newJob'));
+            if (newJob) {
+                const jobList = document.getElementById('opportunity-list');
+                const newJobItem = document.createElement('li');
+                newJobItem.textContent = `${newJob.title} - ${newJob.company} - ${newJob.location}`;
+                jobList.appendChild(newJobItem);
+                localStorage.removeItem('newJob');
+            }
+        });
+    </script>
+

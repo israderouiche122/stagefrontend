@@ -1,0 +1,55 @@
+
+   
+<div class="main">
+
+    <nav>
+        <h2 class="logo">JobBridge</h2>
+        <div class="nav-links">
+        <a routerLink="/accuille">Home</a>
+        <a routerLink="#connexion" >Connexion</a>
+        <a routerLink="/recherche" >Recherche d'emplois</a>
+        <a routerLink="/postule" routerLinkActive="active">Publier une offre</a>
+        <a routerLink="/notification" >Notification</a>
+        </div>
+        <div class="search">
+            <input type="search" class="srch" placeholder="Taper pour rechercher">
+            <button class="btn">Rechercher</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Vos notifications</h2>
+        <div *ngIf="notifications.length > 0; else noNotif">
+            <div *ngFor="let notif of notifications" class="notification-item">
+              <h4>{{ notif.titre }}</h4>
+              <p>{{ notif.description }}</p>
+              <p><strong>Entreprise :</strong> {{ notif.company }}</p>
+            </div>
+          </div>
+          <ng-template #noNotif>
+            <p class="text-muted text-center">Aucune notification pour le moment.</p>
+          </ng-template>
+    </div>
+
+    <footer>
+        &copy; 2025 JobBridge. Tous droits réservés.
+    </footer>
+
+    <!-- Fenêtre modale pour afficher les détails de l'offre -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title"></h2>
+            <p><strong>Entreprise :</strong> <span id="modal-company"></span></p>
+            <p><strong>Localisation :</strong> <span id="modal-location"></span></p>
+            <p><strong>Type de contrat :</strong> <span id="modal-contract"></span></p>
+            <p><strong>Email :</strong> <span id="modal-email"></span></p>
+            <p><strong>Téléphone :</strong> <span id="modal-phone"></span></p>
+            <p><strong>Compétences requises :</strong> <span id="modal-skills"></span></p>
+            <p><strong>Description :</strong></p>
+            <p id="modal-description"></p>
+        </div>
+    </div>
+
+    
+</div>

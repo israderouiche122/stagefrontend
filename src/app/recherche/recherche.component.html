@@ -1,0 +1,126 @@
+
+<div class="main">
+    <header>
+        <h1>Bienvenue sur la Plateforme JobBridge</h1>
+    </header>
+
+    <nav>
+        <h2 class="logo">JobBridge</h2>
+        <div class="nav-links">
+            <a routerLink="/accuille">Home</a>
+            <a routerLink="/connexion">Connexion</a>
+            <a routerLink="/recherche">Recherche d'emplois</a>
+            <a routerLink="/postule" routerLinkActive="active">Publier une offre</a>
+            <a routerLink="/notification">Notification</a>
+        </div>
+        <div class="search">
+            <input type="search" class="srch" name="keyword" [(ngModel)]="keyword" placeholder="Taper pour rechercher">
+            <button class="btn" (click)="onSearch()">Rechercher</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="search-section">
+            <h2 class="text-center">Trouvez votre prochain emploi</h2>
+
+            <!-- Formulaire de recherche -->
+            <form (ngSubmit)="onSearch()" #searchForm="ngForm" class="row mb-4">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <input type="text" class="form-control" placeholder="Intitulé du poste ou entreprise" name="title" [(ngModel)]="title">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <input type="text" class="form-control" placeholder="Ville" name="city" [(ngModel)]="city">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <input type="text" class="form-control" placeholder="Région" name="region" [(ngModel)]="region">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="skills" class="form-label">Compétences</label>
+                        <input type="text" class="form-control" [(ngModel)]="skills" placeholder="Ex: Java, Marketing, Design" name="skills">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="education-level" class="form-label">Niveau d'étude</label>
+                        <select class="form-select" [(ngModel)]="educationLevel" name="educationLevel">
+                            <option value="">Sélectionnez</option>
+                            <option value="bachelor">Licence</option>
+                            <option value="master">Master</option>
+                            <option value="phd">Doctorat</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="upload-cv" class="form-label">Joindre votre CV</label>
+                        <input type="file" class="form-control" (change)="onFileSelected($event)" accept=".pdf,.doc,.docx">
+                    </div>
+                    
+                </div>
+            </form>
+            <div class="col-md-3 mb-3">
+                <button type="button" class="btn btn-primary w-100" (click)="onSearch()">
+                    Rechercher
+                  </button></div>
+
+            <!-- Filtres de recherche -->
+            <div class="filters">
+                <h5>Filtres</h5>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="job-type">Type de poste</label>
+                        <select class="form-select" [(ngModel)]="jobType" name="jobType">
+                            <option value="">Tous les types</option>
+                            <option value="full-time">Temps plein</option>
+                            <option value="part-time">Temps partiel</option>
+                            <option value="freelance">Freelance</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="experience-level">Niveau d'expérience</label>
+                        <select class="form-select" [(ngModel)]="experienceLevel" name="experienceLevel">
+                            <option value="">Tous les niveaux</option>
+                            <option value="entry">Débutant</option>
+                            <option value="mid">Intermédiaire</option>
+                            <option value="senior">Senior</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="industryFilter">Secteur d'activité</label>
+                        <select class="form-select" [(ngModel)]="industryFilter" name="industryFilter">
+                            <option value="">Tous les secteurs</option>
+                            <option value="it">Technologie</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="finance">Finance</option>
+                            <option value="design">Design</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Résultats de recherche -->
+        <div class="row mt-4" id="job-results">
+            <!-- Message quand il n'y a vraiment aucun résultat -->
+            <div *ngIf="filteredResults.length === 0 && (keyword || title || city || region || industryFilter)" 
+                 class="col-12 text-center text-muted">
+                <p>Aucun résultat trouvé pour ces critères</p>
+            </div>
+        
+            <!-- Message initial quand aucun critère n'est saisi -->
+            <div *ngIf="filteredResults.length === 0 && !keyword && !title && !city && !region && !industryFilter" 
+                 class="col-12 text-center text-muted">
+                <p>Saisissez des critères pour voir les résultats</p>
+            </div>
+        
+            <!-- Affichage des résultats -->
+            <div *ngFor="let job of filteredResults" class="col-md-6 col-lg-4 mb-4">
+                <div class="job-card p-3 border rounded shadow-sm h-100">
+                    <h3 class="job-title">{{ job.title }}</h3>
+                    <p class="job-company"><strong>{{ job.company }}</strong></p>
+                    <p class="job-location">{{ job.location }}</p>
+                    <p class="job-email">{{ job.email }}</p>
+                    <p class="job-numero">Tél: {{ job.numero }}</p>
+                    <button class="btn btn-primary btn-apply">Postuler</button>
+                </div>
+            </div>
+        </div>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

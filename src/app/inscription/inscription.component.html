@@ -1,0 +1,21 @@
+<form id="register" #registerForm="ngForm" (ngSubmit)="onSubmit()">
+    <label for="">Nom</label>
+    <input type="text" name="nom" [(ngModel)]="utilisateur.nom" placeholder="Nom" required>
+  
+    <label for="">Prenom</label>
+    <input type="text" name="prenom" [(ngModel)]="utilisateur.prenom" placeholder="Prénom" required>
+  
+    <label for="">Email</label>
+    <input type="email" name="email" [(ngModel)]="utilisateur.email" placeholder="E-mail" required>
+  
+    <label for="">Mot de passe</label>
+    <input type="password" name="motDePasse" [(ngModel)]="utilisateur.motDePasse" placeholder="Mot de passe" required>
+  
+    <select name="role" [(ngModel)]="utilisateur.role" required>
+      <option value="">Sélectionner un rôle</option>
+      <option value="Candidat">Candidat</option>
+      <option value="Recruteur">Recruteur</option>
+    </select>
+  
+    <button type="submit" class="btn">S'inscrire</button>
+  </form>
